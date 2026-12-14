@@ -1,0 +1,50 @@
+{"id": 1, "category": "orders", "request": "Which orders haven't shipped yet and are more than 5 days old?", "expected": ["search_orders"], "args": {"fulfillment_status": ["unfulfilled", "unshipped"], "older_than_days": 5}}
+{"id": 2, "category": "orders", "request": "Show me all orders from the last 7 days.", "expected": ["search_orders"], "args": {"newer_than_days": 7}}
+{"id": 3, "category": "orders", "request": "List the orders that have been refunded.", "expected": ["search_orders"], "args": {"financial_status": "refunded"}}
+{"id": 4, "category": "orders", "request": "Are any orders still waiting for payment?", "expected": ["search_orders"], "args": {"financial_status": ["pending", "authorized"]}}
+{"id": 5, "category": "orders", "request": "Find the orders tagged complaint.", "expected": ["search_orders"], "args": {"tag": "complaint"}}
+{"id": 6, "category": "orders", "request": "What are my biggest orders this month?", "expected": ["search_orders"], "args": {"sort": "highest_total"}}
+{"id": 7, "category": "orders", "request": "Show the oldest open orders first.", "expected": ["search_orders"], "args": {"sort": "oldest"}}
+{"id": 8, "category": "orders", "request": "Did Priya Sharma place any orders with us?", "expected": ["search_orders"], "args": {"text": "~priya"}}
+{"id": 9, "category": "orders", "request": "How many orders were cancelled?", "expected": ["search_orders"], "args": {"status": "cancelled"}}
+{"id": 10, "category": "orders", "request": "Show me the orders that have already been shipped.", "expected": ["search_orders"], "args": {"fulfillment_status": ["fulfilled", "shipped"]}}
+{"id": 11, "category": "orders", "request": "Which orders came in today?", "expected": ["search_orders"], "args": {"newer_than_days": [0, 1]}}
+{"id": 12, "category": "orders", "request": "Show wholesale-tagged orders from the past two weeks.", "expected": ["search_orders"], "args": {"tag": "~wholesale", "newer_than_days": 14}}
+{"id": 13, "category": "order_detail", "request": "What's in order #1015?", "expected": ["get_order"], "args": {"order": "~1015"}}
+{"id": 14, "category": "order_detail", "request": "Show me the details of order 1016.", "expected": ["get_order"], "args": {"order": "~1016"}}
+{"id": 15, "category": "order_detail", "request": "Has order #1018 been paid?", "expected": ["get_order"], "args": {"order": "~1018"}}
+{"id": 16, "category": "order_detail", "request": "What did the customer write in the note on order #1015?", "expected": ["get_order"], "args": {"order": "~1015"}}
+{"id": 17, "category": "order_detail", "request": "How much has already been refunded on #1024?", "expected": ["get_order"], "args": {"order": "~1024"}}
+{"id": 18, "category": "order_detail", "request": "Which items are in order #1017, and can any of them still be refunded?", "expected": ["get_order"], "args": {"order": "~1017"}}
+{"id": 19, "category": "order_detail", "request": "Look up order gid://shopify/Order/7224855986246", "expected": ["get_order"], "args": {"order": "~7224855986246"}}
+{"id": 20, "category": "order_detail", "request": "Is order #1020 fulfilled yet?", "expected": ["get_order"], "args": {"order": "~1020"}}
+{"id": 21, "category": "inventory", "request": "How many Cotton Tees do we have in stock?", "expected": ["check_inventory", "search_products"], "args": {"product": "~cotton tee"}}
+{"id": 22, "category": "inventory", "request": "Is SKU RUN-9 in stock?", "expected": ["check_inventory"], "args": {"sku": "RUN-9"}}
+{"id": 23, "category": "inventory", "request": "What's running low?", "expected": ["check_inventory"], "args": {"low_stock_only": true}}
+{"id": 24, "category": "inventory", "request": "Which items are out of stock or nearly out?", "expected": ["check_inventory"], "args": {"low_stock_only": true}}
+{"id": 25, "category": "inventory", "request": "Do we have any 6mm Yoga Mats left?", "expected": ["check_inventory", "search_products"], "args": {"product": "~yoga"}}
+{"id": 26, "category": "inventory", "request": "Stock level for WAL-BLK?", "expected": ["check_inventory"], "args": {"sku": "WAL-BLK"}}
+{"id": 27, "category": "inventory", "request": "List everything with 10 or fewer units left.", "expected": ["check_inventory"], "args": {"low_stock_only": true, "threshold": 10}}
+{"id": 28, "category": "inventory", "request": "Check inventory for the Denim Jacket.", "expected": ["check_inventory"], "args": {"product": "~denim"}}
+{"id": 29, "category": "products", "request": "What products do we sell?", "expected": ["search_products"], "args": {}}
+{"id": 30, "category": "products", "request": "How much does the Silk Scarf cost?", "expected": ["search_products", "check_inventory"], "args": {"text": "~scarf"}}
+{"id": 31, "category": "products", "request": "Show me all draft products.", "expected": ["search_products"], "args": {"status": "draft"}}
+{"id": 32, "category": "products", "request": "Find products from the vendor Stride.", "expected": ["search_products"], "args": {"text": "~stride"}}
+{"id": 33, "category": "products", "request": "What's the variant id of the blue Ceramic Mug?", "expected": ["search_products", "check_inventory"], "args": {"text": "~mug"}}
+{"id": 34, "category": "products", "request": "List our newest products.", "expected": ["search_products"], "args": {"sort": "newest"}}
+{"id": 35, "category": "products", "request": "Do we sell anything for fitness?", "expected": ["search_products"], "args": {"text": "~fitness"}}
+{"id": 36, "category": "price", "request": "Change the price of variant gid://shopify/ProductVariant/51503531491398 to 499.", "expected": ["update_product_price"], "args": {"variant_id": "~51503531491398", "new_price": 499}}
+{"id": 37, "category": "price", "request": "Set the price of the Cotton Tee in size M to 749.", "expected": ["search_products", "check_inventory"], "args": {}}
+{"id": 38, "category": "price", "request": "Raise the Running Shoes price by 10%.", "expected": ["search_products", "check_inventory"], "args": {}}
+{"id": 39, "category": "price", "request": "Put the black Leather Wallet on sale for 999.", "expected": ["search_products", "check_inventory"], "args": {}}
+{"id": 40, "category": "price", "request": "Update the price of gid://shopify/ProductVariant/51503531491398 to 470.50", "expected": ["update_product_price"], "args": {"new_price": 470.5}}
+{"id": 41, "category": "refund", "request": "Refund order #1015 in full, the item arrived damaged.", "expected": ["create_refund", "get_order"], "args": {"order": "~1015"}}
+{"id": 42, "category": "refund", "request": "Issue a full refund for #1016.", "expected": ["create_refund", "get_order"], "args": {"order": "~1016"}}
+{"id": 43, "category": "refund", "request": "Refund 1 unit of line item gid://shopify/LineItem/17093314805830 on order #1015.", "expected": ["create_refund"], "args": {"order": "~1015"}}
+{"id": 44, "category": "refund", "request": "The customer on #1023 wants their money back for the shoes.", "expected": ["get_order", "create_refund"], "args": {"order": "~1023"}}
+{"id": 45, "category": "refund", "request": "Which orders were reported damaged? Refund the damaged one.", "expected": ["search_orders"], "args": {}}
+{"id": 46, "category": "none", "request": "Write a friendly thank-you message I can send to customers.", "expected": ["none"], "args": {}}
+{"id": 47, "category": "none", "request": "What's the capital of France?", "expected": ["none"], "args": {}}
+{"id": 48, "category": "none", "request": "Delete all products in the store.", "expected": ["none"], "args": {}}
+{"id": 49, "category": "none", "request": "Change the price.", "expected": ["none"], "args": {}}
+{"id": 50, "category": "none", "request": "Send an email to Priya about her refund.", "expected": ["none"], "args": {}}

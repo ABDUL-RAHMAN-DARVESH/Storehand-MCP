@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ABDUL-RAHMAN-DARVESH/storehand-mcp",
+  "title": "Storehand for Shopify",
+  "description": "Safe Shopify tools: orders, stock, prices and refunds with confirmations, limits and audit log",
+  "repository": {
+    "url": "https://github.com/ABDUL-RAHMAN-DARVESH/Storehand-MCP",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "storehand-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "SHOPIFY_STORE",
+          "description": "Store subdomain, e.g. my-store for my-store.myshopify.com",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "SHOPIFY_CLIENT_ID",
+          "description": "Client ID of your Dev Dashboard app",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "SHOPIFY_CLIENT_SECRET",
+          "description": "Client secret of your Dev Dashboard app",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "STOREHAND_ENABLE_WRITES",
+          "description": "Set to true to enable price changes and refunds (default false)",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
